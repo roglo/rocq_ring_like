@@ -26,6 +26,7 @@ Section a.
 Context {T : Type}.
 Context {ro : ring_like_op T}.
 Context {rp : ring_like_prop T}.
+Context {rd : ring_like_ord T}.
 
 Tactic Notation "pauto" := progress auto.
 Hint Resolve rngl_le_refl : core.

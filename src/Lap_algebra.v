@@ -1372,7 +1372,6 @@ Definition lap_ring_like_prop (Hos : rngl_has_opp_or_psub T = true) :
     ring_like_prop (list T) :=
   let rol := lap_ring_like_op in
   {| rngl_mul_is_comm := rngl_mul_is_comm T;
-     rngl_is_archimedean := false;
      rngl_is_alg_closed := false;
      rngl_characteristic := 0;
      rngl_add_comm := lap_add_comm;
@@ -1393,7 +1392,6 @@ Definition lap_ring_like_prop (Hos : rngl_has_opp_or_psub T = true) :
      rngl_opt_integral := lap_polyn_integral;
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := NA;
-     rngl_opt_archimedean := NA;
      rngl_characteristic_prop := lap_characteristic_prop |}.
 
 End a.

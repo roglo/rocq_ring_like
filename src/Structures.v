@@ -173,7 +173,8 @@ Notation "a ≤ b ≤ c" := (a ≤ b ∧ b ≤ c)%L (at level 70, b at next leve
 Inductive not_applicable := NA.
 
 Class ring_like_ord T {ro : ring_like_op T} :=
-  { rngl_ord_le_refl : ∀ a, (a ≤ a)%L;
+  { rngl_is_archimedean : bool;
+    rngl_ord_le_refl : ∀ a, (a ≤ a)%L;
     rngl_ord_le_antisymm : ∀ a b, (a ≤ b → b ≤ a → a = b)%L;
     rngl_ord_le_trans : ∀ a b c, (a ≤ b → b ≤ c → a ≤ c)%L;
     rngl_ord_add_le_mono_l :
@@ -186,11 +187,15 @@ Class ring_like_ord T {ro : ring_like_op T} :=
     rngl_ord_le_dec : ∀ a b : T, ({a ≤ b} + {¬ a ≤ b})%L;
     rngl_ord_total_prop :
       if rngl_is_totally_ordered T then ∀ a b, (a ≤ b)%L ∨ (b ≤ a)%L
+      else not_applicable;
+    (* archimedean *)
+    rngl_opt_archimedean :
+      if rngl_is_archimedean then
+        ∀ a b, (0 < a)%L → ∃ₜ n, (b < rngl_mul_nat a n)%L
       else not_applicable }.
 
 Class ring_like_prop T {ro : ring_like_op T} :=
   { rngl_mul_is_comm : bool;
-    rngl_is_archimedean : bool;
     rngl_is_alg_closed : bool;
     rngl_characteristic : nat;
     rngl_add_comm : ∀ a b : T, (a + b = b + a)%L;
@@ -243,11 +248,6 @@ Class ring_like_prop T {ro : ring_like_op T} :=
     (* when ordered *)
     rngl_opt_ord :
       if rngl_is_ordered T then ring_like_ord T
-      else not_applicable;
-    (* archimedean *)
-    rngl_opt_archimedean :
-      if (rngl_is_archimedean && rngl_is_ordered T)%bool then
-        ∀ a b, (0 < a)%L → ∃ₜ n, (b < rngl_mul_nat a n)%L
       else not_applicable;
     (* characteristic *)
     rngl_characteristic_prop :
@@ -303,7 +303,7 @@ Definition rngl_has_eq_dec_or_order T {ro : ring_like_op T} :=
 
 Arguments rngl_mul_is_comm T {ro ring_like_prop}.
 Arguments rngl_characteristic T {ro ring_like_prop}.
-Arguments rngl_is_archimedean T {ro ring_like_prop}.
+Arguments rngl_is_archimedean T {ro ring_like_ord}.
 Arguments rngl_abs {T ro} a%_L.
 Arguments rngl_opt_ord T {ro ring_like_prop}.
 

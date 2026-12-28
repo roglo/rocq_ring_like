@@ -1519,7 +1519,6 @@ Qed.
 Definition I_ring_like_prop : ring_like_prop (ideal T) :=
   let roi := I_ring_like_op in
   {| rngl_mul_is_comm := rngl_mul_is_comm T;
-     rngl_is_archimedean := false;
      rngl_is_alg_closed := false;
      rngl_characteristic := Nat.b2n (rngl_characteristic T =? 1);
      rngl_add_comm := I_add_comm;
@@ -1540,7 +1539,6 @@ Definition I_ring_like_prop : ring_like_prop (ideal T) :=
      rngl_opt_integral := I_opt_integral;
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := NA;
-     rngl_opt_archimedean := NA;
      rngl_characteristic_prop := I_characteristic_prop |}.
 
 End a.
@@ -1663,19 +1661,20 @@ Qed.
 
 Definition I_ring_like_ord' : ring_like_ord (ideal T) :=
   let roi := I_ring_like_op' in
-  {| rngl_ord_le_refl := I_ord_le_refl;
+  {| rngl_is_archimedean := false;
+     rngl_ord_le_refl := I_ord_le_refl;
      rngl_ord_le_antisymm := I_ord_le_antisymm;
      rngl_ord_le_trans := I_ord_le_trans;
      rngl_ord_add_le_mono_l := NA;
      rngl_ord_mul_le_compat_nonneg := I_ord_mul_le_compat_nonneg;
      rngl_ord_mul_le_compat_nonpos := I_ord_mul_le_compat_nonpos;
      rngl_ord_le_dec := I_ord_le_dec;
-     rngl_ord_total_prop := NA |}.
+     rngl_ord_total_prop := NA;
+     rngl_opt_archimedean := NA |}.
 
 Definition I_ring_like_prop' : ring_like_prop (ideal T) :=
   let roi := I_ring_like_op' in
   {| rngl_mul_is_comm := rngl_mul_is_comm T;
-     rngl_is_archimedean := false;
      rngl_is_alg_closed := false;
      rngl_characteristic := Nat.b2n (rngl_characteristic T =? 1);
      rngl_add_comm := I_add_comm;
@@ -1696,7 +1695,6 @@ Definition I_ring_like_prop' : ring_like_prop (ideal T) :=
      rngl_opt_integral := I_opt_integral;
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := I_ring_like_ord';
-     rngl_opt_archimedean := NA;
      rngl_characteristic_prop := I_characteristic_prop |}.
 
 End a.

@@ -3863,7 +3863,6 @@ Qed.
 
 Definition polyn_ring_like_prop : ring_like_prop (polyn T) :=
   {| rngl_mul_is_comm := rngl_mul_is_comm T;
-     rngl_is_archimedean := false;
      rngl_is_alg_closed := false;
      rngl_characteristic := rngl_characteristic T;
      rngl_add_comm := polyn_add_comm;
@@ -3884,7 +3883,6 @@ Definition polyn_ring_like_prop : ring_like_prop (polyn T) :=
      rngl_opt_integral := polyn_integral;
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := NA;
-     rngl_opt_archimedean := NA;
      rngl_characteristic_prop := polyn_characteristic_prop |}.
 
 End a.

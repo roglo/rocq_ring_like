@@ -612,7 +612,6 @@ Instance c_ring_like_prop_not_alg_closed : ring_like_prop (Complex T) :=
   let Hsu := rngl_has_opp_has_no_psub Hop in
   let Hio := rngl_integral_or_inv_pdiv_eq_dec_order Hiv Hor in
   {| rngl_mul_is_comm := rngl_mul_is_comm T;
-     rngl_is_archimedean := true;
      rngl_is_alg_closed := false;
      rngl_characteristic := rngl_characteristic T;
      rngl_add_comm a b := c_add_comm a b;
@@ -633,7 +632,6 @@ Instance c_ring_like_prop_not_alg_closed : ring_like_prop (Complex T) :=
      rngl_opt_integral := c_integral'' Hic Hop Hio;
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := NA;
-     rngl_opt_archimedean := NA;
      rngl_characteristic_prop := c_characteristic_prop |}.
 
 End a.

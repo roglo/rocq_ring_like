@@ -153,18 +153,19 @@ now subst a b.
 Qed.
 
 Definition nat_ring_like_ord :=
-   {| rngl_ord_le_refl := Nat.leb_refl;
+  {| rngl_is_archimedean := true;
+     rngl_ord_le_refl := Nat.leb_refl;
      rngl_ord_le_antisymm := Nat_le_antisymm;
      rngl_ord_le_trans := Nat_le_trans;
      rngl_ord_add_le_mono_l := Nat_add_le_mono_l;
      rngl_ord_mul_le_compat_nonneg := Nat_mul_le_compat_nonneg;
      rngl_ord_mul_le_compat_nonpos := Nat_mul_le_compat_nonpos;
      rngl_ord_le_dec := Nat_opt_le_dec;
-     rngl_ord_total_prop := Nat_ord_total_prop |}.
+     rngl_ord_total_prop := Nat_ord_total_prop;
+     rngl_opt_archimedean := nat_archimedean |}.
 
 Instance nat_ring_like_prop : ring_like_prop nat :=
   {| rngl_mul_is_comm := true;
-     rngl_is_archimedean := true;
      rngl_is_alg_closed := false;
      rngl_characteristic := 0;
      rngl_add_comm := Nat.add_comm;
@@ -185,7 +186,6 @@ Instance nat_ring_like_prop : ring_like_prop nat :=
      rngl_opt_integral := Nat_eq_mul_0';
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := nat_ring_like_ord;
-     rngl_opt_archimedean := nat_archimedean;
      rngl_characteristic_prop := nat_characteristic_prop |}.
 
 (*
@@ -267,7 +267,6 @@ Qed.
 Definition lcm_ring_like_prop :=
   let rol := lcm_ring_like_op in
   {| rngl_mul_is_comm := true;
-     rngl_is_archimedean := false;
      rngl_is_alg_closed := false;
      rngl_characteristic := 1;
      rngl_add_comm := Nat.lcm_comm;
@@ -288,7 +287,6 @@ Definition lcm_ring_like_prop :=
      rngl_opt_integral := lcm_opt_integral;
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := NA;
-     rngl_opt_archimedean := NA;
      rngl_characteristic_prop := lcm_characteristic_prop |}.
 
 End a.

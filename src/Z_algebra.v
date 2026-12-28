@@ -268,18 +268,19 @@ now apply Z.lt_neq.
 Qed.
 
 Definition Z_ring_like_ord :=
-  {| rngl_ord_le_refl := Z_le_refl;
+  {| rngl_is_archimedean := true;
+     rngl_ord_le_refl := Z_le_refl;
      rngl_ord_le_antisymm := Z_le_antisymm;
      rngl_ord_le_trans := Z_le_trans;
      rngl_ord_add_le_mono_l := Z_add_le_mono_l;
      rngl_ord_mul_le_compat_nonneg := Z_mul_le_compat_nonneg;
      rngl_ord_mul_le_compat_nonpos := Z_mul_le_compat_nonpos;
      rngl_ord_le_dec := Z_opt_le_dec;
-     rngl_ord_total_prop := Z_ord_total_prop |}.
+     rngl_ord_total_prop := Z_ord_total_prop;
+     rngl_opt_archimedean := Z_archimedean |}.
 
 Definition Z_ring_like_prop : ring_like_prop Z :=
   {| rngl_mul_is_comm := true;
-     rngl_is_archimedean := true;
      rngl_is_alg_closed := false;
      rngl_characteristic := 0;
      rngl_add_comm := Z.add_comm;
@@ -300,5 +301,4 @@ Definition Z_ring_like_prop : ring_like_prop Z :=
      rngl_opt_integral := Z_integral;
      rngl_opt_alg_closed := NA;
      rngl_opt_ord := Z_ring_like_ord;
-     rngl_opt_archimedean := Z_archimedean;
      rngl_characteristic_prop := Z_characteristic_prop |}.

@@ -42,6 +42,7 @@ Section a.
 Context {T : Type}.
 Context {ro : ring_like_op T}.
 Context {rp : ring_like_prop T}.
+Context {rd : ring_like_ord T}.
 Context {em : excl_midd}.
 
 (* is upper bound or lower bound.
@@ -1725,4 +1726,4 @@ End a.
 
 Arguments is_infimum {T ro em} Q c%_L.
 Arguments is_lower_bound {T ro em} P c%_L.
-Arguments upper_bound_property {T ro rp} _ Hop Hto Hiv Har Hco P (a b)%_L.
+Arguments upper_bound_property {T ro rp rd} _ Hop Hto Hiv Har Hco P (a b)%_L.

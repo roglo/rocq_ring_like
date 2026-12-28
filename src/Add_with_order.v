@@ -25,6 +25,7 @@ Section a.
 Context {T : Type}.
 Context {ro : ring_like_op T}.
 Context {rp : ring_like_prop T}.
+Context {rd : ring_like_ord T}.
 
 Tactic Notation "pauto" := progress auto.
 Hint Resolve rngl_le_refl : core.
@@ -1388,7 +1389,7 @@ Proof.
 intros Har Hto * (Ha, Hab).
 specialize (rngl_is_totally_ordered_is_ordered Hto) as Hor.
 specialize rngl_opt_archimedean as H1.
-rewrite Har, Hor in H1; cbn in H1.
+rewrite Har in H1; cbn in H1.
 specialize (H1 a b Ha).
 destruct H1 as (m, Hm).
 induction m. {
@@ -1407,12 +1408,11 @@ Qed.
 
 Theorem rngl_archimedean :
   rngl_is_archimedean T = true →
-  rngl_is_ordered T = true →
   ∀ a b, (0 < a)%L → ∃ₜ n, (b < rngl_mul_nat a n)%L.
 Proof.
-intros Har Hor.
+intros Har.
 specialize rngl_opt_archimedean as H1.
-now rewrite Har, Hor in H1.
+now rewrite Har in H1.
 Qed.
 
 End a.
