@@ -253,6 +253,21 @@ rewrite (rngl_opp_summation_list Hop).
 easy.
 Qed.
 
+Theorem rngl_summation_sub_distr :
+  rngl_has_opp T = true →
+  ∀ g h b k,
+  (∑ (i = b, k), (g i - h i) =
+   ∑ (i = b, k), g i - ∑ (i = b, k), h i)%L.
+Proof.
+intros Hop *.
+unfold rngl_sub.
+rewrite Hop.
+rewrite rngl_summation_add_distr.
+progress f_equal.
+symmetry.
+apply (rngl_opp_summation_list Hop).
+Qed.
+
 Theorem rngl_summation_shift : ∀ s b g k,
   s ≤ b ≤ k
   → ∑ (i = b, k), g i = ∑ (i = b - s, k - s), g (s + i)%nat.
