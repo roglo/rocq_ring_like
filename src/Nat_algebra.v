@@ -159,7 +159,7 @@ apply Nat.leb_le in Hba.
 now apply Nat.sub_add.
 Qed.
 
-Definition nat_ring_like_ord :=
+Instance nat_ring_like_ord : ring_like_ord nat :=
   {| rngl_is_archimedean := true;
      rngl_ord_le_refl := Nat.leb_refl;
      rngl_ord_le_antisymm := Nat_le_antisymm;
