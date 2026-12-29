@@ -357,6 +357,13 @@ intros Hop.
 now apply rngl_has_opp_or_psub_iff; left.
 Qed.
 
+Theorem rngl_has_psub_has_opp_or_psub :
+  rngl_has_psub T = true → rngl_has_opp_or_psub T = true.
+Proof.
+intros Hsu.
+now apply rngl_has_opp_or_psub_iff; right.
+Qed.
+
 Theorem rngl_has_inv_has_inv_or_pdiv :
   rngl_has_inv T = true → rngl_has_inv_or_pdiv T = true.
 Proof.
