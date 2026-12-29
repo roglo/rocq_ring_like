@@ -119,6 +119,16 @@ rewrite (rngl_add_opp_diag_l Hop).
 apply rngl_add_0_r.
 Qed.
 
+Theorem rngl_psub_add (rd : ring_like_ord T) :
+  rngl_has_psub T = true →
+  ∀ a b, (b ≤ a → a - b + b = a)%L.
+Proof.
+intros Hsu *.
+specialize rngl_ord_psub_add as H1.
+rewrite Hsu in H1.
+apply H1.
+Qed.
+
 Theorem rngl_add_sub :
   rngl_has_opp_or_psub T = true →
   ∀ a b, (a + b - b = a)%L.

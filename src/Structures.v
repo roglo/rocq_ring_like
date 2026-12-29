@@ -188,6 +188,9 @@ Class ring_like_ord T {ro : ring_like_op T} :=
     rngl_ord_total_prop :
       if rngl_is_totally_ordered T then ∀ a b, (a ≤ b)%L ∨ (b ≤ a)%L
       else not_applicable;
+    rngl_ord_psub_add :
+      if rngl_has_psub T then ∀ a b, (b ≤ a → a - b + b = a)%L
+      else not_applicable;
     (* archimedean *)
     rngl_opt_archimedean :
       if rngl_is_archimedean then

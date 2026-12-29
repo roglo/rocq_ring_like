@@ -1670,6 +1670,7 @@ Definition I_ring_like_ord' : ring_like_ord (ideal T) :=
      rngl_ord_mul_le_compat_nonpos := I_ord_mul_le_compat_nonpos;
      rngl_ord_le_dec := I_ord_le_dec;
      rngl_ord_total_prop := NA;
+     rngl_ord_psub_add := NA;
      rngl_opt_archimedean := NA |}.
 
 Definition I_ring_like_prop' : ring_like_prop (ideal T) :=

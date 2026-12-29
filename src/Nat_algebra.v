@@ -152,6 +152,13 @@ apply Nat.le_0_r in Hac, Hbd.
 now subst a b.
 Qed.
 
+Theorem Nat_psub_add : ∀ a b : nat, (b ≤ a → a - b + b = a)%L.
+Proof.
+intros * Hba.
+apply Nat.leb_le in Hba.
+now apply Nat.sub_add.
+Qed.
+
 Definition nat_ring_like_ord :=
   {| rngl_is_archimedean := true;
      rngl_ord_le_refl := Nat.leb_refl;
@@ -162,6 +169,7 @@ Definition nat_ring_like_ord :=
      rngl_ord_mul_le_compat_nonpos := Nat_mul_le_compat_nonpos;
      rngl_ord_le_dec := Nat_opt_le_dec;
      rngl_ord_total_prop := Nat_ord_total_prop;
+     rngl_ord_psub_add := Nat_psub_add;
      rngl_opt_archimedean := nat_archimedean |}.
 
 Instance nat_ring_like_prop : ring_like_prop nat :=
