@@ -59,7 +59,6 @@ Section a.
 Context {T : Type}.
 Context {ro : ring_like_op T}.
 Context {rp : ring_like_prop T}.
-Context {rd : ring_like_ord T}.
 Context (Hos : rngl_has_opp_or_psub T = true).
 
 Theorem fold_left_rngl_add_fun_from_0 : ∀ A a l (f : A → _),
@@ -855,50 +854,6 @@ rewrite Nat.add_comm in Hib.
 now apply (Nat_le_lt_sub_add _ _ b).
 Qed.
 
-Theorem rngl_summation_list_psub_distr :
-  rngl_has_psub T = true →
-  rngl_is_ordered T = true →
-  ∀ A g h (l : list A),
-  (∀ i, i ∈ l → (h i ≤ g i)%L)
-  → (∑ (i ∈ l), (g i - h i) =
-    (∑ (i ∈ l), g i) - ∑ (i ∈ l), h i)%L.
-Proof.
-intros Hsu Hor * Hhg.
-induction l as [| a]. {
-  rewrite rngl_summation_list_empty; [ | easy ].
-  rewrite rngl_summation_list_empty; [ | easy ].
-  rewrite rngl_summation_list_empty; [ | easy ].
-  now symmetry; apply rngl_sub_diag.
-}
-do 3 rewrite rngl_summation_list_cons.
-rewrite (rngl_sub_add_distr Hos).
-rewrite (rngl_add_psub_swap Hsu); [ | now apply Hhg; left ].
-rewrite IHl; [ | now intros i Hi; apply Hhg; right ].
-apply (rngl_add_psub_assoc Hsu).
-apply (rngl_summation_list_le_compat Hor).
-intros i Hi.
-now apply Hhg; right.
-Qed.
-
-Theorem rngl_summation_psub_distr :
-  rngl_has_psub T = true →
-  rngl_is_ordered T = true →
-  ∀ g h b e,
-  (∀ i, b ≤ i ≤ e → (h i ≤ g i)%L)
-  → (∑ (i = b, e), (g i - h i) =
-     ∑ (i = b, e), g i - ∑ (i = b, e), h i)%L.
-Proof.
-intros Hsu Hor * Hhg.
-progress unfold iter_seq.
-apply (rngl_summation_list_psub_distr Hsu Hor).
-intros i Hi.
-apply List.in_seq in Hi.
-apply Hhg.
-split; [ easy | ].
-rewrite Nat.add_comm in Hi.
-now apply (Nat_le_lt_sub_add _ _ b).
-Qed.
-
 Theorem rngl_summation_nonneg :
   rngl_is_ordered T = true →
   ∀ b e f,
@@ -1066,6 +1021,61 @@ intros.
 progress unfold iter_list; cbn.
 apply List_fold_left_ext_in.
 now intros (x, y) z Hxy.
+Qed.
+
+End a.
+
+Section a.
+
+Context {T : Type}.
+Context {ro : ring_like_op T}.
+Context {rp : ring_like_prop T}.
+Context {rd : ring_like_ord T}.
+
+Theorem rngl_summation_list_psub_distr :
+  rngl_has_psub T = true →
+  rngl_is_ordered T = true →
+  ∀ A g h (l : list A),
+  (∀ i, i ∈ l → (h i ≤ g i)%L)
+  → (∑ (i ∈ l), (g i - h i) =
+    (∑ (i ∈ l), g i) - ∑ (i ∈ l), h i)%L.
+Proof.
+intros Hsu Hor.
+specialize (rngl_has_psub_has_opp_or_psub Hsu) as Hos.
+intros * Hhg.
+induction l as [| a]. {
+  rewrite rngl_summation_list_empty; [ | easy ].
+  rewrite rngl_summation_list_empty; [ | easy ].
+  rewrite rngl_summation_list_empty; [ | easy ].
+  now symmetry; apply rngl_sub_diag.
+}
+do 3 rewrite rngl_summation_list_cons.
+rewrite (rngl_sub_add_distr Hos).
+rewrite (rngl_add_psub_swap Hsu); [ | now apply Hhg; left ].
+rewrite IHl; [ | now intros i Hi; apply Hhg; right ].
+apply (rngl_add_psub_assoc Hsu).
+apply (rngl_summation_list_le_compat Hos Hor).
+intros i Hi.
+now apply Hhg; right.
+Qed.
+
+Theorem rngl_summation_psub_distr :
+  rngl_has_psub T = true →
+  rngl_is_ordered T = true →
+  ∀ g h b e,
+  (∀ i, b ≤ i ≤ e → (h i ≤ g i)%L)
+  → (∑ (i = b, e), (g i - h i) =
+     ∑ (i = b, e), g i - ∑ (i = b, e), h i)%L.
+Proof.
+intros Hsu Hor * Hhg.
+progress unfold iter_seq.
+apply (rngl_summation_list_psub_distr Hsu Hor).
+intros i Hi.
+apply List.in_seq in Hi.
+apply Hhg.
+split; [ easy | ].
+rewrite Nat.add_comm in Hi.
+now apply (Nat_le_lt_sub_add _ _ b).
 Qed.
 
 End a.
