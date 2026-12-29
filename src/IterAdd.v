@@ -778,6 +778,32 @@ rewrite rngl_add_comm; f_equal.
 apply IHl.
 Qed.
 
+Theorem Nat_le_lt_sub_add :
+  ∀ a b c,
+  c ≤ a < S b - c + c
+  → a ≤ b.
+Proof.
+intros * Hi.
+revert a b Hi.
+induction c; intros. {
+  rewrite Nat.sub_0_r, Nat.add_0_r in Hi.
+  now apply Nat.lt_succ_r.
+}
+rewrite Nat.sub_succ in Hi.
+destruct a; [ easy | ].
+destruct b. {
+  cbn in Hi.
+  destruct Hi as (Hbi, Hie).
+  now apply Nat.nle_gt in Hie.
+}
+rewrite Nat.add_succ_r in Hi.
+apply -> Nat.succ_le_mono.
+destruct Hi as (Hbi, Hie).
+apply Nat.succ_le_mono in Hbi.
+apply Nat.succ_lt_mono in Hie.
+now apply IHc.
+Qed.
+
 Theorem rngl_summation_change_var : ∀ A b e f g (h : _ → A),
   (∀ i, b ≤ i ≤ e → g (h i) = i)
   → ∑ (i = b, e), f i = ∑ (i ∈ List.map h (List.seq b (S e - b))), f (g i).
@@ -787,7 +813,9 @@ apply rngl_summation_list_change_var.
 intros i Hi.
 apply List.in_seq in Hi.
 apply Hgh.
-flia Hi.
+split; [ easy | ].
+rewrite Nat.add_comm in Hi.
+now apply (Nat_le_lt_sub_add _ _ b).
 Qed.
 
 Theorem rngl_summation_list_le_compat {A} :
@@ -823,7 +851,8 @@ apply Hgh.
 apply List.in_seq in Hi.
 destruct Hi as (Hbi, Hib).
 split; [ easy | ].
-flia Hbi Hib.
+rewrite Nat.add_comm in Hib.
+now apply (Nat_le_lt_sub_add _ _ b).
 Qed.
 
 Theorem rngl_summation_list_psub_distr :
@@ -843,17 +872,31 @@ induction l as [| a]. {
 }
 do 3 rewrite rngl_summation_list_cons.
 rewrite (rngl_sub_add_distr Hos).
-(*
-rewrite (rngl_add_comm (g a)).
-specialize (rngl_psub_add rd Hsu) as H1.
-specialize (H1 (g a) (h a)).
-*)
 rewrite (rngl_add_psub_swap Hsu); [ | now apply Hhg; left ].
 rewrite IHl; [ | now intros i Hi; apply Hhg; right ].
 apply (rngl_add_psub_assoc Hsu).
 apply (rngl_summation_list_le_compat Hor).
 intros i Hi.
 now apply Hhg; right.
+Qed.
+
+Theorem rngl_summation_psub_distr :
+  rngl_has_psub T = true →
+  rngl_is_ordered T = true →
+  ∀ g h b e,
+  (∀ i, b ≤ i ≤ e → (h i ≤ g i)%L)
+  → (∑ (i = b, e), (g i - h i) =
+     ∑ (i = b, e), g i - ∑ (i = b, e), h i)%L.
+Proof.
+intros Hsu Hor * Hhg.
+progress unfold iter_seq.
+apply (rngl_summation_list_psub_distr Hsu Hor).
+intros i Hi.
+apply List.in_seq in Hi.
+apply Hhg.
+split; [ easy | ].
+rewrite Nat.add_comm in Hi.
+now apply (Nat_le_lt_sub_add _ _ b).
 Qed.
 
 Theorem rngl_summation_nonneg :
