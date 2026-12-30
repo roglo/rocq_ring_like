@@ -30,6 +30,47 @@ Context {rd : ring_like_ord T}.
 Tactic Notation "pauto" := progress auto.
 Hint Resolve rngl_le_refl : core.
 
+Theorem rngl_le_sub_add :
+  rngl_has_opp_or_psub T = true →
+  ∀ a b, (b ≤ a → a - b + b = a)%L.
+Proof.
+intros Hos * Hba.
+remember (rngl_has_opp T) as op eqn:Hop.
+symmetry in Hop.
+destruct op; [ apply (rngl_sub_add Hop) | ].
+remember (rngl_has_psub T) as su eqn:Hsu.
+symmetry in Hsu.
+destruct su. {
+  specialize rngl_ord_psub_add as H1.
+  rewrite Hsu in H1.
+  now apply H1.
+}
+apply rngl_has_opp_or_psub_iff in Hos.
+destruct Hos; congruence.
+Qed.
+
+Theorem rngl_le_add_sub_assoc :
+  rngl_has_opp_or_psub T = true →
+  ∀ a b c, (c ≤ b → a + (b - c) = a + b - c)%L.
+Proof.
+intros Hos * Hcb.
+apply (rngl_le_sub_add Hos) in Hcb.
+rewrite <- Hcb at 2.
+rewrite rngl_add_assoc.
+now rewrite (rngl_add_sub Hos).
+Qed.
+
+Theorem rngl_le_add_sub_swap :
+  rngl_has_opp_or_psub T = true →
+  ∀ a b c, (c ≤ a)%L → (a + b - c)%L = (a - c + b)%L.
+Proof.
+intros Hos * Hca.
+apply (rngl_le_sub_add Hos) in Hca.
+rewrite <- Hca at 1.
+rewrite rngl_add_add_swap.
+now rewrite (rngl_add_sub Hos).
+Qed.
+
 Theorem rngl_add_le_mono_l :
   rngl_has_opp_or_psub T = true →
   rngl_is_ordered T = true →

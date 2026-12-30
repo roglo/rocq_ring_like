@@ -119,16 +119,6 @@ rewrite (rngl_add_opp_diag_l Hop).
 apply rngl_add_0_r.
 Qed.
 
-Theorem rngl_psub_add {rd : ring_like_ord T} :
-  rngl_has_psub T = true →
-  ∀ a b, (b ≤ a → a - b + b = a)%L.
-Proof.
-intros Hsu *.
-specialize rngl_ord_psub_add as H1.
-rewrite Hsu in H1.
-apply H1.
-Qed.
-
 Theorem rngl_add_sub :
   rngl_has_opp_or_psub T = true →
   ∀ a b, (a + b - b = a)%L.
@@ -457,19 +447,6 @@ rewrite Hop.
 apply rngl_add_assoc.
 Qed.
 
-Theorem rngl_add_psub_assoc {rd : ring_like_ord T} :
-  rngl_has_psub T = true →
-  ∀ a b c, (c ≤ b → a + (b - c) = a + b - c)%L.
-Proof.
-intros Hsu.
-specialize (rngl_has_psub_has_opp_or_psub Hsu) as Hos.
-intros * Hcb.
-apply (rngl_psub_add Hsu) in Hcb.
-rewrite <- Hcb at 2.
-rewrite rngl_add_assoc.
-now rewrite (rngl_add_sub Hos).
-Qed.
-
 Theorem rngl_add_sub_swap :
   rngl_has_opp T = true →
   ∀ a b c, (a + b - c = a - c + b)%L.
@@ -478,19 +455,6 @@ intros Hop *.
 progress unfold rngl_sub.
 rewrite Hop.
 apply rngl_add_add_swap.
-Qed.
-
-Theorem rngl_add_psub_swap {rd : ring_like_ord T} :
-  rngl_has_psub T = true →
-  ∀ a b c, (c ≤ a)%L → (a + b - c)%L = (a - c + b)%L.
-Proof.
-intros Hsu.
-specialize (rngl_has_psub_has_opp_or_psub Hsu) as Hos.
-intros * Hca.
-specialize (rngl_psub_add Hsu a c Hca) as H1.
-rewrite <- H1 at 1.
-rewrite rngl_add_add_swap.
-now rewrite (rngl_add_sub Hos).
 Qed.
 
 Theorem rngl_add_sub_simpl_l :
